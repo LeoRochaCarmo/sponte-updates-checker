@@ -2,6 +2,8 @@ from selenium import webdriver
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
@@ -20,9 +22,19 @@ situacoes_aula_xpaths = {
 # Functions definition
 
 def open_driver():
-    options = webdriver.ChromeOptions()
-    options.add_argument('--headless=new')
-    driver = webdriver.Chrome(options=options)
+    options = Options()
+    options.add_argument('--headless')
+    options.add_argument('--no-sandbox')
+    options.add_argument('--disable-dev-shm-usage')
+    options.add_argument('--disable-gpu')
+    options.add_argument('window-size=1920,1080')
+    # options.add_argument('--disable-extensions')
+    # options.add_argument('--remote-debugging-port=9222')
+
+    service = Service('/usr/bin/chromedriver')
+    options.binary_location = '/usr/bin/google-chrome'
+
+    driver = webdriver.Chrome(options=options, service=service)
     driver.get('https://www.sponteweb.com.br/')
     wait = WebDriverWait(driver, 30)
     return driver, wait
