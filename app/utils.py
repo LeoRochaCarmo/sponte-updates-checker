@@ -20,7 +20,9 @@ situacoes_aula_xpaths = {
 # Functions definition
 
 def open_driver():
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+    options.add_argument('--headless=new')
+    driver = webdriver.Chrome(options=options)
     driver.get('https://www.sponteweb.com.br/')
     wait = WebDriverWait(driver, 30)
     return driver, wait
