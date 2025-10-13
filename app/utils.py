@@ -7,6 +7,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
+from webdriver_manager.chrome import ChromeDriverManager
 from time import sleep
 from tqdm import tqdm
 import pandas as pd
@@ -31,8 +32,7 @@ def open_driver():
     # options.add_argument('--disable-extensions')
     # options.add_argument('--remote-debugging-port=9222')
 
-    options.binary_location = '/usr/bin/google-chrome'
-    service = Service('/usr/bin/chromedriver')
+    service = Service(ChromeDriverManager().install())
 
     driver = webdriver.Chrome(options=options, service=service)
     driver.get('https://www.sponteweb.com.br/')
