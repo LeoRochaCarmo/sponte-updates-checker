@@ -40,6 +40,7 @@ if login and password and initial_date and end_date:
         with st.spinner('Coletando aulas em aberto...'):
             progress_bar = st.progress(0) 
             df_open_lessons = collect_open_lessons(driver, update_progress)
+            st.download_button('Download', df_open_lessons.to_csv())
         st.success('Aulas abertas coletadas!')
 
         with st.spinner('Filtrando presenças...'):
@@ -67,6 +68,7 @@ if login and password and initial_date and end_date:
             progress_bar = st.progress(0)
             df_missed_lessons = collect_present_lessons(driver, update_progress)
             st.success('Faltas coletadas!')
+
 
 
 
