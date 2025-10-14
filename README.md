@@ -1,3 +1,3 @@
 # sponte-updates-checker
 
-![image]("C:\Users\leona\Pictures\Sem título-2025-10-14-1517.png")
+![image alt](https://github.com/LeoRochaCarmo/sponte-updates-checker/blob/main/diagrama_projeto.png?raw=true)
