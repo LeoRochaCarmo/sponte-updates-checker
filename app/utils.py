@@ -186,18 +186,6 @@ def collect_registers(driver, progress_callback=None):
 
     return df_registers
 
-def create_database():
-    engine = create_engine('sqlite:///..//data//database.db')
-    return engine
-
-def df_to_sql(df, name):
-    engine = create_database()
-    df.to_sql({name}, 
-              con=engine, 
-              if_exists='replace',
-              index=False)
-    
-
 def download_students_report(driver, condicao_cadastral):
     # Acessando relatórios
     driver.find_element(By.XPATH, '//*[@id="menuNovo"]/li[4]/a').click()
