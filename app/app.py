@@ -22,34 +22,37 @@ with col2:
         'Data Final',
         value=None,
         format='DD/MM/YYYY')
-    
-st.text_input('Teste')
             
 if login and password and initial_date and end_date:
     if st.button('Iniciar checagem'):
-        # driver, wait = open_driver()
-        driver, wait = open_driver_local()
+        driver, wait = open_driver()
+        # driver, wait = open_driver_local()
+        sleep(5)
         log_in(driver, login, password, wait)
-        access_interactive(driver, wait)
-        
-        def update_progress(current, total):
-            percent = int(current / total * 100)
-            progress_bar.progress(percent)
+        sleep(5)
+        students_df = create_students_df(driver)
 
-        create_database()
-
-        for i, filter_type in enumerate(filters_types):
-            with st.spinner(f'Filtrando {filter_type}...'):
-                class_status = list(class_status_xpaths.keys())[i]
-                filters_selection(driver, 
-                              class_status_xpaths[class_status],
-                              initial_date,
-                              end_date,
-                              wait)
-                wait_to_load(wait)
-
-            with st.spinner(f'Coletando {filter_type}...'):
-                progress_bar = st.progress(0) 
-                df = collect_registers(driver, update_progress)
-                df_to_sql(df, list(class_status_xpaths.keys())[i])
-    
+        st.dataframe(students_df)
+        # access_interactive(driver, wait)
+        # 
+        # def update_progress(current, total):
+            # percent = int(current / total * 100)
+            # progress_bar.progress(percent)
+# 
+        # create_database()
+# 
+        # for i, filter_type in enumerate(filters_types):
+            # with st.spinner(f'Filtrando {filter_type}...'):
+                # class_status = list(class_status_xpaths.keys())[i]
+                # filters_selection(driver, 
+                            #   class_status_xpaths[class_status],
+                            #   initial_date,
+                            #   end_date,
+                            #   wait)
+                # wait_to_load(wait)
+# 
+            # with st.spinner(f'Coletando {filter_type}...'):
+                # progress_bar = st.progress(0) 
+                # df = collect_registers(driver, update_progress)
+                # df_to_sql(df, list(class_status_xpaths.keys())[i])
+    # 
