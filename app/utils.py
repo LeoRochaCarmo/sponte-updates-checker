@@ -12,7 +12,6 @@ import pandas as pd
 import os
 import pyperclip
 from datetime import date, datetime, timedelta
-from sqlalchemy import create_engine
 
 filters_types = ['aulas em aberto', 'presenças', 'faltas']
 
