@@ -14,8 +14,8 @@ Interface desenvolvida para automatizar a verificação dos registros que foram 
     - [x] Presenças da semana
     - [x] Faltas da semana
 
-- [] Criação da tabela com alunos e o status dos seus registros 
+- [ ] Criação da tabela com alunos e o status dos seus registros 
     (Atualizado, Desatualizado ou Sem Registros)
 
-- [] Visualização do percentual de cada status
+- [ ] Visualização do percentual de cada status
 
