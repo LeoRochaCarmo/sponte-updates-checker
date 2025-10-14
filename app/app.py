@@ -3,8 +3,12 @@ from utils import *
 
 st.title('Checagem Sponte')
 
-login = st.text_input('Login:')
-password = st.text_input('Senha:', type='password')
+col1, col2 = st.columns(2, vertical_alignment='center', gap='medium')
+with col1:
+    login = st.text_input('Login:')
+
+with col2:
+    password = st.text_input('Senha:', type='password')
 
 col1, col2 = st.columns(2, vertical_alignment='center', gap='medium')
 with col1:
@@ -18,6 +22,8 @@ with col2:
         'Data Final',
         value=None,
         format='DD/MM/YYYY')
+    
+st.text_input('Teste')
             
 if login and password and initial_date and end_date:
     if st.button('Iniciar checagem'):

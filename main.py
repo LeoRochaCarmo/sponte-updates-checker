@@ -12,7 +12,7 @@ from tqdm import tqdm
 import pandas as pd
 import pyperclip
 from datetime import date, datetime, timedelta
-from app.utils import situacoes_aula_xpaths
+from app.utils import class_status_xpaths
 from sqlalchemy import create_engine
 
 #%%
@@ -91,7 +91,7 @@ def filters_selection(driver, xpath, initial_date, final_date, wait):
         date_element.send_keys(Keys.CONTROL, 'A')
         date_element.send_keys(dates_options[i])
         
-        if xpath == situacoes_aula_xpaths.get('em_aberto') and date_element == dates_elements[1]:
+        if xpath == class_status_xpaths.get('em_aberto') and date_element == dates_elements[1]:
            date_element.clear()
 
         if i == len(dates_elements) - 1:
@@ -234,7 +234,7 @@ students_ids = []
 driver = webdriver.Chrome()
 driver.get("https://www.sponteweb.com.br/Default.aspx")
 
-wait = WebDriverWait(driver, 20)
+wait = WebDriverWait(driver, 30)
   
 # %%
 
@@ -406,7 +406,7 @@ def filters_selection(driver, xpath, initial_date, final_date, wait):
         date_element.send_keys(Keys.CONTROL, 'A')
         date_element.send_keys(dates_options[i])
         
-        if xpath == situacoes_aula_xpaths.get('em_aberto') and date_element == dates_elements[1]:
+        if xpath == class_status_xpaths.get('em_aberto') and date_element == dates_elements[1]:
            date_element.clear()
 
         if i == len(dates_elements) - 1:
@@ -427,7 +427,7 @@ initial_date = datetime(2025, 10, 6)
 final_date = datetime(2025, 10, 11)
 
 filters_selection(driver, 
-                  situacoes_aula_xpaths['presenca'],
+                  class_status_xpaths['presenca'],
                   initial_date,
                   final_date,
                   wait)
@@ -488,5 +488,82 @@ df.loc[0] = [data_emissao, uf_origem, municipio_origem, modal]
 
 #%%
 
+import os
 
+download_dir = os.path.join(os.getcwd(), 'downloads')
+os.makedirs(download_dir, exist_ok=True)
 
+options = webdriver.ChromeOptions()
+preferences = {
+    "download.default_directory": download_dir, 
+    "download.prompt_for_download": False,      
+    "download.directory_upgrade": True,         
+    "safebrowsing.enabled": True
+}
+
+options.add_experimental_option('prefs', preferences)
+
+driver = webdriver.Chrome(options=options)
+driver.get("https://www.sponteweb.com.br/Default.aspx")
+
+#%%
+
+# Baixando relatório de Ativos e Bolsistas
+
+def download_students_report(driver, condicao_cadastral):
+    driver.find_element(By.XPATH, '//*[@id="menuNovo"]/li[4]/a').click()
+    driver.find_element(By.XPATH, '//*[@id="menuNovo"]/li[4]/ul/li[1]/a').click()
+    driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_acp145_content_lnk150"]').click()
+    driver.find_element(By.XPATH, '//*[@id="select2-ctl00_ctl00_ContentPlaceHolder1_tab_tabFiltros_ContentPlaceHolder2_tab_tabFiltro_cmbSituacao-container"]').click()
+    driver.find_element(By.XPATH, '/html/body/span/span/span[1]/input').send_keys(condicao_cadastral, Keys.ENTER)
+
+    # Processo para exportar o arquivo
+    driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_chkExportar"]').click()
+    driver.find_element(By.XPATH, '//*[@id="select2-ctl00_ctl00_ContentPlaceHolder1_cmbTipoExportacao-container"]').click()
+    driver.find_element(By.XPATH, '/html/body/span/span/span[1]/input').send_keys('Excel Tabulado', Keys.ENTER)
+    sleep(2)
+    driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_btnGerar_div"]/div/center/span').click()
+    sleep(5)
+
+def rename_downloaded_file(condicao_cadastral):
+    download_dir = os.path.join(os.getcwd(), 'downloads')
+    origial_file_name = os.listdir(download_dir)[0]
+    origial_file_path = os.path.join(download_dir, origial_file_name)
+    
+    new_file_name = f'{condicao_cadastral}.xls'
+    new_file_path = os.path.join(download_dir, new_file_name)
+    
+    os.rename(origial_file_path, new_file_path)
+
+    return new_file_path
+
+def downloaded_file_to_df(condicao_cadastral):
+    file_path = rename_downloaded_file(condicao_cadastral)
+    df_downloaded_file = pd.read_excel(file_path, header=3)
+    df_downloaded_file = df_downloaded_file[['Nome', 'NumeroMatricula']]
+    df_downloaded_file['CondicaoCadastral'] = condicao_cadastral
+    return df_downloaded_file
+
+def create_students_df():
+    dfs = []
+    condicoes_cadastrais = ['Ativo', 'Bolsista']
+
+    for condicao_cadastral in condicoes_cadastrais:
+        download_students_report(driver, condicao_cadastral)
+        file_path = rename_downloaded_file(condicao_cadastral)
+        dfs.append(downloaded_file_to_df(condicao_cadastral))
+        os.unlink(file_path)
+
+    ativos_df, bolsistas_df = dfs
+    students_df = pd.concat([ativos_df, bolsistas_df], ignore_index=True)
+    students_df = students_df[students_df['Nome'] != 'Aluno teste Homologação']
+
+    return students_df
+
+#%%
+
+students_df = create_students_df()
+
+#%%
+
+students_df
