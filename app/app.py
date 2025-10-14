@@ -30,9 +30,10 @@ if login and password and initial_date and end_date:
         sleep(5)
         log_in(driver, login, password, wait)
         sleep(5)
-        students_df = create_students_df(driver)
+        st.text('Login feito!')
+        # students_df = create_students_df(driver)
 
-        st.dataframe(students_df)
+        # st.dataframe(students_df)
         # access_interactive(driver, wait)
         # 
         # def update_progress(current, total):
