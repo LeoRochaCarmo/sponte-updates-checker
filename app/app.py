@@ -31,7 +31,7 @@ if login and password and initial_date and end_date:
         log_in(driver, login, password, wait)
         sleep(5)
         st.text('Login feito!')
-        # students_df = create_students_df(driver)
+        students_df = create_students_df(driver)
 
         # st.dataframe(students_df)
         # access_interactive(driver, wait)
