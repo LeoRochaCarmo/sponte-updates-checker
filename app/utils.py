@@ -213,7 +213,7 @@ def download_students_report(driver, condicao_cadastral):
     sleep(2)
 
     driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_btnGerar_div"]/div/center/span').click()
-    sleep(5)
+    sleep(8)
 
 def rename_downloaded_file(condicao_cadastral):
     download_dir = os.path.join(os.getcwd(), 'downloads')
