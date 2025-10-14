@@ -46,6 +46,11 @@ def open_driver():
     service = Service('/usr/bin/chromedriver')
 
     driver = webdriver.Chrome(options=options, service=service)
+    
+    driver.execute_cdp_cmd("Page.setDownloadBehavior", {
+    "behavior": "allow",
+    "downloadPath": download_dir})
+
     driver.get('https://www.sponteweb.com.br/')
     wait = WebDriverWait(driver, 30)
     return driver, wait
