@@ -40,6 +40,7 @@ if login and password and initial_date and end_date:
         
         with st.spinner('Coletando alunos ativos...'):
             students_df = create_students_df(driver)
+            students_df.to_csv('../data/ativos.csv', index=False)
 
         with st.spinner('Acessando registros dos alunos...'):
             access_interactive(driver, wait)
@@ -66,10 +67,8 @@ if login and password and initial_date and end_date:
                 progress_bar.empty()
                 dfs_registers.append(df)
 
-        st.dataframe(dfs_registers[0])
+        for i, df in enumerate(dfs_registers):
+            class_status = list(class_status_xpaths.keys())[i]
+            df.to_csv(f'../data/df_{class_status}.csv', index=False)
 
-#%%
 
-
-                
-    

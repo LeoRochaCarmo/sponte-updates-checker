@@ -564,29 +564,5 @@ def create_students_df():
 
 students_df = create_students_df()
 
-#%%
 
-# Acessando relatórios
-driver.find_element(By.XPATH, '//*[@id="menuNovo"]/li[4]/a').click()
-driver.find_element(By.XPATH, '//*[@id="menuNovo"]/li[4]/ul/li[1]/a').click()
-driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_acp145_content_lnk150"]').click()
-
-# Scroll down
-html = driver.find_element(By.TAG_NAME, 'html')
-html.send_keys(Keys.PAGE_DOWN)
-sleep(1)
-
-# Filtrando por condição cadastral
-driver.find_element(By.XPATH, '//*[@id="select2-ctl00_ctl00_ContentPlaceHolder1_tab_tabFiltros_ContentPlaceHolder2_tab_tabFiltro_cmbSituacao-container"]').click()
-driver.find_element(By.XPATH, '/html/body/span/span/span[1]/input').send_keys('Ativo', Keys.ENTER)
-
-
-# Processo para exportar o arquivo
-driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_chkExportar"]').click()
-driver.find_element(By.XPATH, '//*[@id="select2-ctl00_ctl00_ContentPlaceHolder1_cmbTipoExportacao-container"]').click()
-driver.find_element(By.XPATH, '/html/body/span/span/span[1]/input').send_keys('Excel Tabulado', Keys.ENTER, Keys.PAGE_DOWN)
-sleep(2)
-
-driver.find_element(By.XPATH, '//*[@id="ctl00_ctl00_ContentPlaceHolder1_btnGerar_div"]/div/center/span').click()
-sleep(5)
 
