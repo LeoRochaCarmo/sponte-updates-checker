@@ -70,8 +70,8 @@ def open_driver_local():
 
     options.add_experimental_option('prefs', preferences)
 
-    # options.add_argument('--headless=new')
-    # options.add_argument('window-size=1920,1080')
+    options.add_argument('--headless=new')
+    options.add_argument('window-size=1920,1080')
     driver = webdriver.Chrome(options=options)
     driver.get('https://www.sponteweb.com.br/')
     wait = WebDriverWait(driver, 30)
